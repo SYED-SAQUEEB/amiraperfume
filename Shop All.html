@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amira Perfume - The Essence of Luxury</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Discover Amira Perfume's exquisite collection of luxury fragrances, including authentic Ouds and unique blends.">
+    
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Load AOS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* General Theme Variables and Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap');
+
+        :root {
+            --color-primary: #8B6530; /* Richer Gold/Bronze */
+            --color-secondary: #D4AF37; /* Light Gold */
+            --color-background: #FDFCFB; /* Off-White/Cream */
+            --color-text-dark: #2c2c2c;
+            --color-dark-accent: #151515;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-dark-accent);
+        }
+
+        /* Custom Gold Button with Shadow */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 101, 48, 0.4);
+            border: none;
+        }
+        .btn-gold:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(139, 101, 48, 0.6);
+        }
+
+        /* Header Accent */
+        .nav-link.active, .nav-link:hover {
+            color: var(--color-primary) !important;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        /* Hero Section Parallax container */
+        .hero-section {
+            background-color: #f7f3ed; /* Light Beige background */
+            position: relative;
+            overflow: hidden;
+        }
+        .parallax-image {
+            background-image: url('https://placehold.co/1000x800/2c2c2c/D4AF37?text=Luxury+Oud+Bottle');
+            background-attachment: fixed; /* Parallax magic */
+            background-position: center 50%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.1; /* Subtly integrated background */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Product Card Styling */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Spring effect on hover */
+            border: 1px solid #e0d9cd;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(139, 101, 48, 0.2);
+            border-color: var(--color-secondary);
+        }
+        .product-img {
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+        }
+        .price-text {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        /* Cart Icon Bubble */
+        #cart-count {
+            top: -5px;
+            right: -10px;
+            background-color: var(--color-primary);
+            color: white;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+        }
+
+        /* Offcanvas Styling */
+        .offcanvas {
+            max-width: 90vw;
+        }
+        @media (min-width: 768px) {
+            .offcanvas {
+                max-width: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+    <!-- Product data now uses the categories and names provided by the user -->
+    <script>
+        const productsData = [
+            // Featured Item (ID 100 is kept separate)
+            { id: 100, name: 'The Celestial Rose (L.E.)', price: 22000.00, rating: 5, imageUrl: 'https://placehold.co/400x600/F7F3ED/8B6530?text=Rose', featured: true },
+
+            // 1. Classic Arabic/Oud Perfumes
+            { id: 101, name: 'Oud Al Mubarak', price: 21000.00, rating: 5, category: 'Classic', imageUrl: 'img/Oud Al Mubarak.png' },
+            { id: 102, name: 'Oud Al Shams', price: 20500.00, rating: 5, category: 'Classic', imageUrl: 'img/Oud Al Shams.png' },
+            { id: 103, name: 'Oud Al Qamar', price: 19900.00, rating: 5, category: 'Classic', imageUrl: 'img/Oud Al Qamar.png' },
+            { id: 104, name: 'Oud Al Zahra', price: 19500.00, rating: 5, category: 'Classic', imageUrl: 'img/Oud Al Zahra.png' },
+            { id: 105, name: 'Oud Al Sultan', price: 22000.00, rating: 5, category: 'Classic', imageUrl: 'https://placehold.co/400x600/362B1A/D4AF37?text=Classic+Oud' },
+            { id: 106, name: 'Oud Al Haramain', price: 18000.00, rating: 5, category: 'Classic', imageUrl: 'https://placehold.co/400x600/362B1A/D4AF37?text=Classic+Oud' },
+            { id: 107, name: 'Oud Al Amber', price: 20000.00, rating: 5, category: 'Classic', imageUrl: 'https://placehold.co/400x600/362B1A/D4AF37?text=Classic+Oud' },
+            { id: 108, name: 'Oud Al Layali', price: 19000.00, rating: 5, category: 'Classic', imageUrl: 'https://placehold.co/400x600/362B1A/D4AF37?text=Classic+Oud' },
+            { id: 109, name: 'Oud Al Khaleej', price: 21500.00, rating: 5, category: 'Classic', imageUrl: 'https://placehold.co/400x600/362B1A/D4AF37?text=Classic+Oud' },
+
+            // 2. Luxury/Modern Oud Perfumes
+            { id: 201, name: 'Arabian Oud', price: 17500.00, rating: 5, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 202, name: 'Kalemat', price: 16500.00, rating: 5, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 203, name: 'Dirham', price: 15500.00, rating: 4, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 204, name: 'Ajmal Perfumes', price: 17000.00, rating: 4, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 205, name: 'Oud Mood', price: 16000.00, rating: 5, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 206, name: 'Oud Wood', price: 18000.00, rating: 5, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 207, name: 'Oud Essences', price: 15000.00, rating: 4, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 208, name: 'Royal Oud', price: 17800.00, rating: 5, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 209, name: 'Oud Royale', price: 17200.00, rating: 5, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+            { id: 210, name: 'Sultan Oud', price: 16800.00, rating: 5, category: 'Modern', imageUrl: 'https://placehold.co/400x600/5A4B3A/D4AF37?text=Modern+Blend' },
+
+            // 3. Popular Arabic Perfume Names Inspired by Nature/Spices
+            { id: 301, name: 'Musk Oud', price: 13500.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+            { id: 302, name: 'Amber Oud', price: 13900.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+            { id: 303, name: 'Rose Oud', price: 12500.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+            { id: 304, name: 'Jasmine Oud', price: 11900.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+            { id: 305, name: 'Oud Al Wadi', price: 12900.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+            { id: 306, name: 'Desert Oud', price: 14000.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+            { id: 307, name: 'Oud Al Sahara', price: 11000.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+            { id: 308, name: 'Oud Al Ward', price: 13000.00, rating: 4, category: 'Nature/Spices', imageUrl: 'https://placehold.co/400x600/A0988A/8B6530?text=Nature+Spice' },
+
+            // 4. Short, Elegant Oud-Inspired Names
+            { id: 401, name: 'Zafran Oud', price: 12000.00, rating: 4, category: 'Elegant', imageUrl: 'https://placehold.co/400x600/D4AF37/151515?text=Elegant' },
+            { id: 402, name: 'Layali Oud', price: 10900.00, rating: 4, category: 'Elegant', imageUrl: 'https://placehold.co/400x600/D4AF37/151515?text=Elegant' },
+            { id: 403, name: 'Qasr Oud', price: 12500.00, rating: 4, category: 'Elegant', imageUrl: 'https://placehold.co/400x600/D4AF37/151515?text=Elegant' },
+            { id: 404, name: 'Noor Oud', price: 9900.00, rating: 4, category: 'Elegant', imageUrl: 'https://placehold.co/400x600/D4AF37/151515?text=Elegant' },
+            { id: 405, name: 'Asrar Oud', price: 11500.00, rating: 4, category: 'Elegant', imageUrl: 'https://placehold.co/400x600/D4AF37/151515?text=Elegant' },
+            { id: 406, name: 'Lailah Oud', price: 11200.00, rating: 4, category: 'Elegant', imageUrl: 'https://placehold.co/400x600/D4AF37/151515?text=Elegant' },
+        ];
+        
+        let cart = JSON.parse(localStorage.getItem('amiraCart')) || [];
+    </script>
+
+    <!-- 1. Notification Toast (for Add to Cart feedback) -->
+    <div id="cart-toast" class="fixed bottom-5 right-5 z-50 p-4 text-white rounded-lg shadow-xl transition-all duration-500 transform opacity-0 translate-y-10" style="background-color: var(--color-primary);">
+        <i class="fas fa-check-circle mr-2"></i> 
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- 2. Header (Navigation Bar) -->
+    <header class="shadow-sm sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <!-- Logo/Brand -->
+            <a class="text-3xl font-heading font-black tracking-widest uppercase" href="#" style="color: var(--color-primary);">AMIRA</a>
+            
+            <!-- Navigation Links (Hidden on Mobile) -->
+            <div id="nav-menu" class="hidden lg:flex space-x-8 text-lg">
+                 <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="Index.html">Home</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="#featured">Featured</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="Shop All.html">Shop All</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="Our Story.html">Our Story</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="Contact Us.html">Contact</a>
+            </div>
+
+            <!-- Right Side Icons (Cart & Mobile Menu Toggle) -->
+            <div class="flex items-center space-x-4">
+                <!-- Cart Icon -->
+                <button class="relative p-2 text-gray-800 hover:text-primary transition duration-300" type="button" onclick="openCart()">
+                    <i class="fas fa-shopping-bag fa-lg"></i>
+                    <span id="cart-count" class="absolute rounded-full text-xs font-bold flex items-center justify-center p-0.5">0</span>
+                </button>
+                
+                <!-- Mobile Menu Toggler -->
+                <button class="lg:hidden p-2 text-gray-800 hover:text-primary transition duration-300" type="button" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu-dropdown" class="lg:hidden hidden bg-white shadow-lg border-t border-gray-100 py-3">
+            <div class="flex flex-col space-y-2 px-4 text-center">
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="#home" onclick="toggleMobileMenu()">Home</a>
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="#featured" onclick="toggleMobileMenu()">Featured</a>
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="#collections" onclick="toggleMobileMenu()">Shop All</a>
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="#about" onclick="toggleMobileMenu()">Our Story</a>
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="#contact" onclick="toggleMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. Hero Section (Parallax Effect) -->
+        <section id="home" class="hero-section min-h-[85vh] flex items-center py-20">
+            <div class="parallax-image"></div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 hero-content">
+                <div class="max-w-4xl mx-auto lg:mx-0 text-center lg:text-left p-6 rounded-xl">
+                    <p class="text-xl text-gray-600 mb-2" data-aos="fade-up" data-aos-delay="100">Exquisite Scents from the Orient</p>
+                    <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black font-heading leading-tight mb-6" data-aos="fade-up" data-aos-delay="200">
+                        The Essence of <span style="color: var(--color-primary);">India</span>.
+                    </h1>
+                    <p class="text-2xl text-gray-700 mb-10 max-w-xl mx-auto lg:mx-0" data-aos="fade-up" data-aos-delay="300">
+                        Discover the rare and potent blends of Oud, Amber, and Musk that define true luxury.
+                    </p>
+                    <a href="#collections" class="btn-gold px-8 py-3 text-lg rounded-full inline-block shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                        Explore Our Legacy <i class="fas fa-chevron-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Featured Scents Section -->
+        <section id="featured" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-down">
+                    <h2 class="text-4xl font-heading font-bold mb-3">Scent of the Season</h2>
+                    <p class="text-xl text-gray-600">Introducing the limited-edition fragrance for the discerning connoisseur.</p>
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center bg-gray-50 rounded-2xl overflow-hidden shadow-xl" data-aos="zoom-in">
+                    <div class="lg:w-1/2 p-8 lg:p-12">
+                        <h3 class="text-5xl font-heading font-bold mb-4" style="color: var(--color-primary);">The Celestial Rose</h3>
+                        <p class="text-lg mb-6">
+                            A mesmerizing blend of Damascena Rose and aged Indian Oud, anchored by a creamy Vanilla and Sandalwood base. It's a scent of profound elegance and lasting projection, perfect for evening wear.
+                        </p>
+                        <div class="flex items-center space-x-4 mb-6">
+                            <span class="text-4xl price-text font-black">₹22,000.00</span>
+                            <span class="text-sm line-through text-gray-500">₹25,000.00</span>
+                        </div>
+                        <button class="btn-gold px-6 py-3 rounded-full text-lg" onclick="addToCart(100, 'The Celestial Rose (L.E.)', 22000.00, 'https://placehold.co/400x600/F7F3ED/8B6530?text=Rose')">
+                            <i class="fas fa-gift mr-2"></i> Purchase Special Edition
+                        </button>
+                    </div>
+                    <div class="lg:w-1/2 w-full">
+                        <img src="img/INDEX hero.png" alt="Celestial Rose Perfume" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. All Collections (Shop Grid) -->
+        <section id="collections" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-down">
+                    <h2 class="text-4xl font-heading font-bold mb-3">Our Signature Perfumes</h2>
+                    <p class="text-xl text-gray-600">Explore the full range of masterpieces, organized by collection.</p>
+                </div>
+
+                <!-- The grid now uses lg:grid-cols-4 and is rendered dynamically by JS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid">
+                    <!-- Products rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Our Story Section (Enhanced) -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-down">
+                    <h2 class="text-5xl font-heading font-black mb-3" style="color: var(--color-dark-accent);">The Amira Legacy</h2>
+                    <p class="text-xl text-gray-600">A Story Woven in Scent, Spanning Four Decades.</p>
+                    <div class="h-1 w-20 mx-auto mt-4 rounded-full" style="background-color: var(--color-primary);"></div>
+                </div>
+
+                <!-- Story Chapters -->
+                
+                <!-- Chapter I: The Genesis -->
+                <div class="flex flex-col lg:flex-row items-start gap-12 mb-24">
+                    <div class="lg:w-1/2" data-aos="fade-right">
+                        <img src="https://placehold.co/800x600/FDFCFB/8B6530?text=Founding+Image" alt="Founding Family Photo" class="rounded-2xl shadow-xl w-full">
+                    </div>
+                    <div class="lg:w-1/2 pt-4" data-aos="fade-left">
+                        <span class="text-xs font-semibold uppercase tracking-widest" style="color: var(--color-primary);">Chapter I</span>
+                        <h3 class="text-4xl font-heading font-bold mb-4 mt-1">The Genesis: 1980</h3>
+                        <p class="text-lg mb-4 leading-relaxed text-gray-700">
+                            Amira was founded by Master Perfumer Elias Al-Khouri in **India**, born from a desire to bridge traditional Arabian perfumery with local refinement. It began as a small, exclusive atelier dedicated solely to creating authentic, highly concentrated Oud-based elixirs. This was a rebellion against mass-produced scents, focusing instead on limited, artisan batches.
+                        </p>
+                        <p class="text-lg leading-relaxed text-gray-700">
+                            The core philosophy remains: every scent must tell a story of heritage and passion.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chapter II: The Golden Harvest (Reversed Layout) -->
+                <div class="flex flex-col lg:flex-row-reverse items-start gap-12 mb-24">
+                    <div class="lg:w-1/2" data-aos="fade-left">
+                        <img src="https://placehold.co/800x600/F7F3ED/8B6530?text=Oud+Raw+Material" alt="Raw Oud Wood" class="rounded-2xl shadow-xl w-full">
+                    </div>
+                    <div class="lg:w-1/2 pt-4" data-aos="fade-right">
+                        <span class="text-xs font-semibold uppercase tracking-widest" style="color: var(--color-primary);">Chapter II</span>
+                        <h3 class="text-4xl font-heading font-bold mb-4 mt-1">The Golden Harvest</h3>
+                        <p class="text-lg mb-4 leading-relaxed text-gray-700">
+                            We travel yearly to source our core ingredients: the wild-harvested Oud from sustainable farms in Assam, the sun-drenched Damascena Rose from Bulgaria, and the rich, complex Grey Amber from the Indian Ocean coast. Our commitment to ethical and sustainable sourcing ensures not only the purity of the scent but also the continuation of ancient traditions.
+                        </p>
+                        <p class="text-lg leading-relaxed text-gray-700">
+                            The difference between a perfume and an Amira fragrance lies in the depth of its raw, natural heart.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Chapter III: Innovation & Legacy -->
+                <div class="flex flex-col lg:flex-row items-start gap-12 mb-16">
+                    <div class="lg:w-1/2" data-aos="fade-right">
+                        <img src="https://placehold.co/800x600/FDFCFB/8B6530?text=Modern+Lab" alt="Modern Perfumery Lab" class="rounded-2xl shadow-xl w-full">
+                    </div>
+                    <div class="lg:w-1/2 pt-4" data-aos="fade-left">
+                        <span class="text-xs font-semibold uppercase tracking-widest" style="color: var(--color-primary);">Chapter III</span>
+                        <h3 class="text-4xl font-heading font-bold mb-4 mt-1">Innovation & Legacy</h3>
+                        <p class="text-lg mb-4 leading-relaxed text-gray-700">
+                            While we cherish tradition, Amira is constantly innovating. Our India-based laboratory is where ancient materials meet modern molecular science, allowing us to enhance longevity and sillage without compromising natural integrity. We are expanding our line to include eco-conscious refills and bespoke scent creation services.
+                        </p>
+                        <p class="text-lg leading-relaxed text-gray-700">
+                            The future of Amira is to make timeless luxury accessible and sustainable.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16" data-aos="fade-up" data-aos-delay="200">
+                    <a href="#contact" class="btn-gold px-8 py-3 text-lg rounded-full inline-block shadow-lg">
+                        Book a Private Consultation <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 7. Contact Section -->
+        <section id="contact" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-4xl font-heading font-bold mb-3">Connect With Us</h2>
+                    <p class="text-xl text-gray-600">Inquiries and personalized consultations.</p>
+                </div>
+
+                <div class="flex flex-wrap -mx-4">
+                    <!-- Contact Info -->
+                    <div class="w-full lg:w-1/2 px-4 mb-8 lg:mb-0" data-aos="fade-right">
+                        <div class="p-8 bg-white rounded-xl shadow-lg h-full">
+                            <h3 class="text-3xl font-heading font-bold mb-6" style="color: var(--color-primary);">Our Atelier</h3>
+                            <p class="text-lg mb-4 flex items-center"><i class="fas fa-map-marker-alt mr-3 text-primary" style="color: var(--color-primary);"></i> 45/B Spice Market Road, Mumbai 400001</p>
+                            <p class="text-lg mb-4 flex items-center"><i class="fas fa-envelope mr-3 text-primary" style="color: var(--color-primary);"></i> info@amira-perfume.com</p>
+                            <p class="text-lg mb-6 flex items-center"><i class="fas fa-phone-alt mr-3 text-primary" style="color: var(--color-primary);"></i> +91 22 6600 0000</p>
+                            
+                            <h4 class="text-2xl font-heading font-bold mb-4">Follow Our Journey</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-gray-600 hover:text-primary transition"><i class="fab fa-facebook-f fa-2x"></i></a>
+                                <a href="#" class="text-gray-600 hover:text-primary transition"><i class="fab fa-instagram fa-2x"></i></a>
+                                <a href="#" class="text-gray-600 hover:text-primary transition"><i class="fab fa-twitter fa-2x"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="w-full lg:w-1/2 px-4" data-aos="fade-left">
+                        <form class="p-8 bg-white rounded-xl shadow-lg">
+                            <h3 class="text-3xl font-heading font-bold mb-6" style="color: var(--color-primary);">Send a Message</h3>
+                            <div class="mb-4">
+                                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                                <input type="text" id="name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-primary focus:border-primary">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-primary focus:border-primary">
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                                <textarea id="message" rows="4" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-primary focus:border-primary"></textarea>
+                            </div>
+                            <button type="submit" class="btn-gold w-full px-4 py-3 rounded-full text-lg">
+                                Submit Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-dark-accent text-white py-10" style="background-color: var(--color-dark-accent);">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center border-t border-gray-700 pt-8 mt-8">
+                <p class="text-sm text-gray-400">&copy; 2024 Amira Perfume. All rights reserved. | <a href="#home" class="text-gray-400 hover:text-white">Back to Top</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 9. Cart Offcanvas (using custom modal/offcanvas logic) -->
+    <div id="cart-offcanvas" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden transition-opacity duration-300" onclick="closeCart()">
+        <div class="absolute right-0 top-0 h-full w-full sm:w-96 bg-white shadow-2xl p-6 transform translate-x-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+                <h3 class="text-2xl font-heading font-bold">Shopping Cart</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-800"><i class="fas fa-times fa-lg"></i></button>
+            </div>
+            
+            <div id="cart-items-container" class="flex-grow-1 overflow-y-auto py-4 h-[75%]">
+                <p class="text-center text-gray-500 py-10" id="cart-empty-message">Your cart is empty. Start your journey!</p>
+            </div>
+            
+            <div id="cart-summary" class="absolute bottom-0 left-0 w-full p-6 border-t border-gray-200 bg-white">
+                <div class="flex justify-between mb-2">
+                    <span class="font-bold">Subtotal:</span>
+                    <span id="cart-subtotal" class="font-bold">₹0.00</span>
+                </div>
+                <div class="flex justify-between mb-4">
+                    <span id="cart-tax" class="text-sm text-gray-500">(GST included)</span>
+                    <span class="text-xl font-black">Total:</span>
+                    <span id="cart-total" class="text-xl font-black price-text">₹0.00</span>
+                </div>
+                <button class="btn-gold w-full py-3 rounded-full text-lg">Proceed to Secure Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // =======================================================
+        // CORE UI & UTILITY FUNCTIONS
+        // =======================================================
+        
+        const cartOffcanvasEl = document.getElementById('cart-offcanvas');
+        const cartCountElement = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartSubtotalElement = document.getElementById('cart-subtotal');
+        const cartTotalElement = document.getElementById('cart-total');
+        const cartEmptyMessage = document.getElementById('cart-empty-message');
+        const mobileMenuDropdown = document.getElementById('mobile-menu-dropdown');
+        const toast = document.getElementById('cart-toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        /**
+         * Toggles the mobile navigation menu.
+         */
+        function toggleMobileMenu() {
+            mobileMenuDropdown.classList.toggle('hidden');
+        }
+
+        /**
+         * Shows a temporary notification toast for user feedback.
+         */
+        function showToast(message) {
+            toastMessage.textContent = message;
+            // Show toast
+            toast.classList.remove('hidden', 'opacity-0', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10');
+                // Ensure it's fully hidden after transition
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 500); 
+            }, 3000);
+        }
+
+        /**
+         * Opens the custom cart offcanvas modal.
+         */
+        window.openCart = function() {
+            renderCart();
+            cartOffcanvasEl.classList.remove('hidden');
+            setTimeout(() => {
+                // Select the inner offcanvas content div
+                const offcanvasContent = cartOffcanvasEl.querySelector('.absolute.right-0');
+                if (offcanvasContent) {
+                    offcanvasContent.classList.remove('translate-x-full');
+                }
+                cartOffcanvasEl.classList.add('opacity-100');
+            }, 10); // Small delay to allow transition
+        };
+
+        /**
+         * Closes the custom cart offcanvas modal.
+         */
+        window.closeCart = function() {
+            const offcanvasContent = cartOffcanvasEl.querySelector('.absolute.right-0');
+            if (offcanvasContent) {
+                 offcanvasContent.classList.add('translate-x-full');
+            }
+            cartOffcanvasEl.classList.remove('opacity-100');
+            setTimeout(() => {
+                cartOffcanvasEl.classList.add('hidden');
+            }, 300);
+        };
+
+        // =======================================================
+        // CART LOGIC
+        // =======================================================
+        
+        /**
+         * Saves the current cart state to localStorage and updates UI.
+         */
+        function saveCart() {
+            localStorage.setItem('amiraCart', JSON.stringify(cart));
+            updateCartIcon();
+            // Only re-render if the cart is currently open
+            if (!cartOffcanvasEl.classList.contains('hidden')) {
+                renderCart(); 
+            }
+        }
+
+        /**
+         * Updates the number displayed on the shopping cart icon.
+         */
+        function updateCartIcon() {
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountElement.textContent = itemCount;
+            // Use Tailwind classes to show/hide the badge based on cart content
+            cartCountElement.classList.toggle('hidden', itemCount === 0);
+        }
+
+        /**
+         * Renders the product grid from the productsData array, grouped by category.
+         */
+        function renderProducts(products) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = ''; 
+            
+            // 1. Group products by category
+            const categorizedProducts = products
+                .filter(p => !p.featured) // Exclude featured item
+                .reduce((acc, product) => {
+                    // Assign a category if missing, though all data now has one
+                    const category = product.category || 'Uncategorized'; 
+                    if (!acc[category]) {
+                        acc[category] = [];
+                    }
+                    acc[category].push(product);
+                    return acc;
+                }, {});
+
+            // 2. Define the display order and full titles for categories
+            const categoryOrder = [
+                'Classic', 
+                'Modern', 
+                'Nature/Spices', 
+                'Elegant'
+            ];
+            
+            const categoryTitles = {
+                'Classic': '1. Classic Arabic/Oud Perfumes',
+                'Modern': '2. Luxury/Modern Oud Perfumes',
+                'Nature/Spices': '3. Popular Arabic Perfume Names Inspired by Nature/Spices',
+                'Elegant': '4. Short, Elegant Oud-Inspired Names'
+            };
+
+            let totalIndex = 0; // For stagger animation
+
+            // 3. Iterate and render categories and products
+            categoryOrder.forEach(categoryKey => {
+                const categoryTitle = categoryTitles[categoryKey];
+                const productsList = categorizedProducts[categoryKey];
+
+                if (productsList && productsList.length > 0) {
+                    // Category Heading (Spans all columns)
+                    const headingHtml = `
+                        <!-- Category Heading spanning all 4 columns -->
+                        <div class="lg:col-span-4 sm:col-span-2 col-span-1 py-6 mt-8 border-b-2" data-aos="fade-right">
+                            <h3 class="text-3xl font-heading font-black" style="color: var(--color-dark-accent);">${categoryTitle}</h3>
+                        </div>
+                    `;
+                    grid.innerHTML += headingHtml;
+
+                    // Product Cards
+                    productsList.forEach((product) => {
+                        // Stagger the animation delay across the 4-column grid
+                        const delay = (totalIndex % 4) * 100; 
+                        const cardHtml = `
+                            <div class="col-span-1" data-aos="fade-up" data-aos-delay="${delay}">
+                                <div class="product-card bg-white rounded-xl overflow-hidden text-center hover:shadow-2xl">
+                                    <!-- Fallback text for placeholder images using category name -->
+                                    <img src="${product.imageUrl}" class="product-img w-full" alt="${product.name}" onerror="this.onerror=null; this.src='https://placehold.co/400x600/F0F8FF/8B6530?text=${product.category.replace('/', '+')}+Bottle';">
+                                    <div class="p-5">
+                                        <h5 class="text-2xl font-heading font-bold mb-1">${product.name}</h5>
+                                        <!-- Star Rating Display -->
+                                        <div class="text-yellow-500 mb-3">${'★'.repeat(product.rating)}${'☆'.repeat(5 - product.rating)}</div>
+                                        <p class="price-text text-3xl mb-4">₹${product.price.toFixed(2)}</p>
+                                        <button class="btn-gold px-6 py-2 rounded-full text-lg w-full" onclick="addToCart(${product.id}, '${product.name.replace(/'/g, "\\'")}', ${product.price.toFixed(2)}, '${product.imageUrl}')">
+                                            <i class="fas fa-cart-plus mr-2"></i> Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        grid.innerHTML += cardHtml;
+                        totalIndex++;
+                    });
+                }
+            });
+        }
+
+        /**
+         * Adds an item to the cart or increments its quantity.
+         */
+        window.addToCart = function(id, name, price, imageUrl) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, imageUrl, quantity: 1 });
+            }
+
+            saveCart();
+            showToast(`${name} added to bag.`);
+        };
+
+        /**
+         * Removes an item completely from the cart.
+         */
+        window.removeItem = function(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            showToast('Item removed.');
+        };
+
+        /**
+         * Updates the quantity of a specific item in the cart.
+         */
+        window.updateQuantity = function(id, delta) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeItem(id); 
+                } else {
+                    saveCart();
+                }
+            }
+        };
+
+        /**
+         * Renders the cart items and summary in the Offcanvas.
+         */
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartEmptyMessage.classList.remove('hidden');
+                document.getElementById('cart-summary').classList.add('hidden');
+                updateCartIcon();
+                return;
+            }
+
+            cartEmptyMessage.classList.add('hidden');
+            document.getElementById('cart-summary').classList.remove('hidden');
+
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const itemHtml = `
+                    <div class="flex items-center mb-4 pb-4 border-b border-gray-100">
+                        <img src="${item.imageUrl}" alt="${item.name}" class="w-16 h-24 object-cover rounded-md mr-4 shadow-sm" onerror="this.onerror=null; this.src='https://placehold.co/400x600/F0F8FF/8B6530?text=Bottle';">
+                        <div class="flex-grow">
+                            <h6 class="font-heading font-semibold mb-1">${item.name}</h6>
+                            <p class="text-sm text-gray-600 mb-2">₹${item.price.toFixed(2)}</p>
+                            
+                            <div class="flex items-center border border-gray-300 rounded-full w-28">
+                                <button class="p-1 px-3 text-lg text-gray-700 hover:bg-gray-100 rounded-l-full" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span class="flex-grow text-center text-sm font-semibold">${item.quantity}</span>
+                                <button class="p-1 px-3 text-lg text-gray-700 hover:bg-gray-100 rounded-r-full" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col items-end">
+                            <span class="font-bold price-text mb-2">₹${itemTotal.toFixed(2)}</span>
+                            <button class="text-gray-400 hover:text-red-500 transition" onclick="removeItem(${item.id})">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.innerHTML += itemHtml;
+            });
+
+            // Update Totals (assuming tax is included in the price for simplicity)
+            const total = subtotal; 
+            cartSubtotalElement.textContent = `₹${subtotal.toFixed(2)}`;
+            cartTotalElement.textContent = `₹${total.toFixed(2)}`;
+
+            updateCartIcon();
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(productsData);
+            updateCartIcon();
+            AOS.init({ once: true, duration: 1000, easing: 'ease-out-back' });
+        });
+    </script>
+</body>
+</html>

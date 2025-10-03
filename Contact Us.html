@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Amira Perfume</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Contact Amira Perfume for inquiries and personalized fragrance consultations. Reach our London atelier today.">
+    
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Load AOS for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* General Theme Variables and Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap');
+
+        :root {
+            --color-primary: #8B6530; /* Richer Gold/Bronze */
+            --color-secondary: #D4AF37; /* Light Gold */
+            --color-background: #FDFCFB; /* Off-White/Cream */
+            --color-text-dark: #2c2c2c;
+            --color-dark-accent: #151515;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--color-background);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-dark-accent);
+        }
+
+        /* Custom Gold Button with Shadow */
+        .btn-gold {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 101, 48, 0.4);
+            border: none;
+        }
+        .btn-gold:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(139, 101, 48, 0.6);
+        }
+
+        /* Header Accent */
+        .nav-link.active, .nav-link:hover {
+            color: var(--color-primary) !important;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        /* Form Input Styling */
+        .form-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(139, 101, 48, 0.3);
+        }
+
+        /* Footer Styling */
+        .footer-link:hover {
+            color: var(--color-secondary);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+    <!-- Placeholder data for products -->
+    <script>
+        const productsData = [
+            { id: 1, name: 'Royal Oud Reserve', price: 185.00, rating: 5, imageUrl: 'https://placehold.co/400x600/F0F8FF/8B6530?text=Oud' },
+            { id: 2, name: 'Golden Amber Elixir', price: 120.00, rating: 4, imageUrl: 'https://placehold.co/400x600/F0F8FF/8B6530?text=Amber' },
+            { id: 3, name: 'Jasmine Bloom', price: 99.00, rating: 5, imageUrl: 'https://placehold.co/400x600/F0F8FF/8B6530?text=Jasmine' },
+            { id: 4, name: 'Black Vetiver Intense', price: 160.00, rating: 5, imageUrl: 'https://placehold.co/400x600/F0F8FF/8B6530?text=Vetiver' },
+        ];
+        
+        let cart = JSON.parse(localStorage.getItem('amiraCart')) || [];
+    </script>
+
+    <!-- 1. Notification Toast (for Add to Cart feedback) -->
+    <div id="cart-toast" class="fixed bottom-5 right-5 z-50 p-4 text-white rounded-lg shadow-xl transition-all duration-500 transform opacity-0 translate-y-10" style="background-color: var(--color-primary);">
+        <i class="fas fa-check-circle mr-2"></i> 
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- 2. Header (Navigation Bar) -->
+    <header class="shadow-sm sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <!-- Logo/Brand -->
+            <a class="text-3xl font-heading font-black tracking-widest uppercase" href="index.html" style="color: var(--color-primary);">AMIRA</a>
+            
+            <!-- Navigation Links (Hidden on Mobile) -->
+            <div id="nav-menu" class="hidden lg:flex space-x-8 text-lg">
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="index.html">Home</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="index.html#bespoke">Bespoke Experience</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="Shop All.html">Shop All</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="Our Story.html">Our Story</a>
+                <a class="nav-link text-gray-700 hover:text-primary transition duration-300" href="Contact Us.html">Contact</a>
+            </div>
+
+            <!-- Right Side Icons (Cart & Mobile Menu Toggle) -->
+            <div class="flex items-center space-x-4">
+                <!-- Cart Icon -->
+                <button class="relative p-2 text-gray-800 hover:text-primary transition duration-300" type="button" onclick="openCart()">
+                    <i class="fas fa-shopping-bag fa-lg"></i>
+                    <span id="cart-count" class="absolute rounded-full text-xs font-bold flex items-center justify-center p-0.5">0</span>
+                </button>
+                
+                <!-- Mobile Menu Toggler -->
+                <button class="lg:hidden p-2 text-gray-800 hover:text-primary transition duration-300" type="button" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu-dropdown" class="lg:hidden hidden bg-white shadow-lg border-t border-gray-100 py-3">
+            <div class="flex flex-col space-y-2 px-4 text-center">
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="index.html" onclick="toggleMobileMenu()">Home</a>
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="index.html#bespoke" onclick="toggleMobileMenu()">Bespoke Experience</a>
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="index.html#about" onclick="toggleMobileMenu()">Our Story</a>
+                <a class="nav-link py-2 text-gray-700 hover:text-primary" href="contact.html" onclick="toggleMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
+        <!-- Main Contact Card Container -->
+        <div class="max-w-5xl w-full bg-white shadow-2xl rounded-2xl overflow-hidden md:flex" data-aos="fade-up">
+            
+            <!-- Left Section: Contact Form -->
+            <div class="md:w-3/5 p-8 sm:p-10">
+                <h1 class="text-4xl font-heading font-black mb-2" style="color: var(--color-dark-accent);">Connect With Us</h1>
+                <p class="text-lg text-gray-600 mb-8">Reach out for inquiries or personalized fragrance consultations.</p>
+
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <!-- Name Field -->
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="mt-1 w-full p-3 border border-gray-300 rounded-lg form-input transition duration-150 ease-in-out"
+                               placeholder="Your Name">
+                    </div>
+
+                    <!-- Email Field -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="email" name="email" required
+                               class="mt-1 w-full p-3 border border-gray-300 rounded-lg form-input transition duration-150 ease-in-out"
+                               placeholder="your.email@example.com">
+                    </div>
+
+                    <!-- Message Field -->
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="4" required
+                                  class="mt-1 w-full p-3 border border-gray-300 rounded-lg form-input transition duration-150 ease-in-out resize-none"
+                                  placeholder="Tell us how we can assist you..."></textarea>
+                    </div>
+
+                    <!-- Submission Status Message -->
+                    <div id="statusMessage" class="text-center font-semibold transition duration-300 ease-in-out hidden"></div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                            class="btn-gold w-full py-3 px-4 font-semibold rounded-full shadow-md transition duration-300 ease-in-out transform hover:scale-[1.01]">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Section: Contact Info (Styled with Gradient) -->
+            <div class="md:w-2/5 p-8 sm:p-10 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white flex flex-col justify-between">
+                <div>
+                    <h2 class="text-3xl font-heading font-bold mb-4">Our Atelier</h2>
+                    <p class="text-lg mb-6" style="color: var(--color-background);">Reach out to us directly through the details below.</p>
+
+                    <div class="space-y-6">
+                        <!-- Location -->
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt w-6 h-6 mr-3 flex-shrink-0" style="color: var(--color-background);"></i>
+                            <div>
+                                <p class="font-semibold">Our Office</p>
+                                <p class="text-sm" style="color: var(--color-background);">123 Luxury Avenue, London SW1A 0AA</p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope w-6 h-6 mr-3 flex-shrink-0" style="color: var(--color-background);"></i>
+                            <div>
+                                <p class="font-semibold">Email Us</p>
+                                <a href="mailto:info@amira-perfume.com" class="text-sm hover:text-white transition duration-150" style="color: var(--color-background);">info@amira-perfume.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt w-6 h-6 mr-3 flex-shrink-0" style="color: var(--color-background);"></i>
+                            <div>
+                                <p class="font-semibold">Call Us</p>
+                                <a href="tel:+442079460900" class="text-sm hover:text-white transition duration-150" style="color: var(--color-background);">+44 20 7946 0900</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-sm mt-8" style="color: var(--color-background);">Operating Hours: Mon - Fri, 9:00 AM - 5:00 PM (GMT)</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-dark-accent text-white py-12" style="background-color: var(--color-dark-accent);" data-aos="fade-up">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand Info -->
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-heading font-bold mb-4" style="color: var(--color-secondary);">AMIRA</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Crafting timeless luxury fragrances since 1980. Discover the essence of heritage and elegance with our bespoke scents and Oud-based elixirs.
+                    </p>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="mb-8 md:mb-0">
+                    <h4 class="text-lg font-heading font-bold mb-4" style="color: var(--color-primary);">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="footer-link text-gray-300 hover:text-secondary transition">Home</a></li>
+                        <li><a href="index.html#bespoke" class="footer-link text-gray-300 hover:text-secondary transition">Bespoke Experience</a></li>
+                        <li><a href="index.html#about" class="footer-link text-gray-300 hover:text-secondary transition">Our Story</a></li>
+                        <li><a href="contact.html" class="footer-link text-gray-300 hover:text-secondary transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="mb-8 md:mb-0">
+                    <h4 class="text-lg font-heading font-bold mb-4" style="color: var(--color-primary);">Connect</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-300"><i class="fas fa-map-marker-alt mr-2" style="color: var(--color-primary);"></i> 123 Luxury Avenue, London SW1A 0AA</li>
+                        <li class="flex items-center text-gray-300"><i class="fas fa-envelope mr-2" style="color: var(--color-primary);"></i> info@amira-perfume.com</li>
+                        <li class="flex items-center text-gray-300"><i class="fas fa-phone-alt mr-2" style="color: var(--color-primary);"></i> +44 20 7946 0900</li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div>
+                    <h4 class="text-lg font-heading font-bold mb-4" style="color: var(--color-primary);">Stay Updated</h4>
+                    <p class="text-sm text-gray-300 mb-4">Join our newsletter for exclusive updates and offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your Email" class="w-full p-2 rounded-l-md border border-gray-600 bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                        <button class="btn-gold px-4 py-2 rounded-r-md" type="button">Subscribe</button>
+                    </div>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-secondary transition"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-secondary transition"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-secondary transition"><i class="fab fa-twitter fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center border-t border-gray-700 pt-8 mt-8">
+                <p class="text-sm text-gray-400">&copy; 2025 Amira Perfume. All rights reserved. | <a href="index.html" class="text-gray-400 hover:text-white">Back to Top</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Offcanvas -->
+    <div id="cart-offcanvas" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden transition-opacity duration-300" onclick="closeCart()">
+        <div class="offcanvas-panel absolute right-0 top-0 h-full w-full sm:w-96 bg-white shadow-2xl p-6 transform translate-x-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+                <h3 class="text-2xl font-heading font-bold">Shopping Cart</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-800"><i class="fas fa-times fa-lg"></i></button>
+            </div>
+            
+            <div id="cart-items-container" class="flex-grow-1 overflow-y-auto py-4 h-[75%]">
+                <p class="text-center text-gray-500 py-10" id="cart-empty-message">Your cart is empty. Start your journey!</p>
+            </div>
+            
+            <div id="cart-summary" class="absolute bottom-0 left-0 w-full p-6 border-t border-gray-200 bg-white">
+                <div class="flex justify-between mb-2">
+                    <span class="font-bold">Subtotal:</span>
+                    <span id="cart-subtotal" class="font-bold">$0.00</span>
+                </div>
+                <div class="flex justify-between mb-4">
+                    <span class="text-xl font-black">Total:</span>
+                    <span id="cart-total" class="text-xl font-black price-text">$0.00</span>
+                </div>
+                <button class="btn-gold w-full py-3 rounded-full text-lg">Proceed to Secure Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // =======================================================
+        // FORM SUBMISSION HANDLING
+        // =======================================================
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('contactForm');
+            const statusMessage = document.getElementById('statusMessage');
+
+            statusMessage.classList.remove('hidden', 'text-red-500', 'text-[var(--color-primary)]');
+            statusMessage.classList.add('text-gray-500');
+            statusMessage.textContent = 'Sending message...';
+            
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+
+            setTimeout(() => {
+                if (form.checkValidity()) {
+                    statusMessage.classList.remove('text-gray-500');
+                    statusMessage.classList.add('text-[var(--color-primary)]');
+                    statusMessage.textContent = '✅ Message sent successfully! We will be in touch soon.';
+                    form.reset();
+                } else {
+                    statusMessage.classList.remove('text-gray-500');
+                    statusMessage.classList.add('text-red-500');
+                    statusMessage.textContent = '❌ Please ensure all required fields are filled out correctly.';
+                }
+                
+                setTimeout(() => {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Send Message';
+                    statusMessage.classList.add('hidden');
+                }, 3000);
+            }, 1500);
+        }
+
+        // =======================================================
+        // CORE UI & UTILITY FUNCTIONS
+        // =======================================================
+        
+        const cartOffcanvasEl = document.getElementById('cart-offcanvas');
+        const cartCountElement = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartSubtotalElement = document.getElementById('cart-subtotal');
+        const cartTotalElement = document.getElementById('cart-total');
+        const cartEmptyMessage = document.getElementById('cart-empty-message');
+        const mobileMenuDropdown = document.getElementById('mobile-menu-dropdown');
+        const toast = document.getElementById('cart-toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        /**
+         * Toggles the mobile navigation menu.
+         */
+        function toggleMobileMenu() {
+            mobileMenuDropdown.classList.toggle('hidden');
+        }
+
+        /**
+         * Shows a temporary notification toast for user feedback.
+         */
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden', 'opacity-0', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 500);
+            }, 3000);
+        }
+
+        /**
+         * Opens the custom cart offcanvas modal.
+         */
+        window.openCart = function() {
+            renderCart();
+            cartOffcanvasEl.classList.remove('hidden');
+            setTimeout(() => {
+                cartOffcanvasEl.querySelector('.offcanvas-panel').classList.remove('translate-x-full');
+                cartOffcanvasEl.classList.add('opacity-100');
+            }, 10);
+        };
+
+        /**
+         * Closes the custom cart offcanvas modal.
+         */
+        window.closeCart = function() {
+            cartOffcanvasEl.querySelector('.offcanvas-panel').classList.add('translate-x-full');
+            cartOffcanvasEl.classList.remove('opacity-100');
+            setTimeout(() => {
+                cartOffcanvasEl.classList.add('hidden');
+            }, 300);
+        };
+
+        // =======================================================
+        // CART LOGIC
+        // =======================================================
+        
+        /**
+         * Saves the current cart state to localStorage and updates UI.
+         */
+        function saveCart() {
+            localStorage.setItem('amiraCart', JSON.stringify(cart));
+            updateCartIcon();
+            renderCart();
+        }
+
+        /**
+         * Updates the number displayed on the shopping cart icon.
+         */
+        function updateCartIcon() {
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountElement.textContent = itemCount;
+            cartCountElement.classList.toggle('hidden', itemCount === 0);
+        }
+
+        /**
+         * Adds an item to the cart or increments its quantity.
+         */
+        window.addToCart = function(id, name, price, imageUrl) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, imageUrl, quantity: 1 });
+            }
+            saveCart();
+            showToast(`${name} added to bag.`);
+        };
+
+        /**
+         * Removes an item completely from the cart.
+         */
+        window.removeItem = function(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            showToast('Item removed.');
+        };
+
+        /**
+         * Updates the quantity of a specific item in the cart.
+         */
+        window.updateQuantity = function(id, delta) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeItem(id);
+                } else {
+                    saveCart();
+                }
+            }
+        };
+
+        /**
+         * Renders the cart items and summary in the Offcanvas.
+         */
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            if (cart.length === 0) {
+                cartEmptyMessage.classList.remove('hidden');
+                document.getElementById('cart-summary').classList.add('hidden');
+                updateCartIcon();
+                return;
+            }
+
+            cartEmptyMessage.classList.add('hidden');
+            document.getElementById('cart-summary').classList.remove('hidden');
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const itemHtml = `
+                    <div class="flex items-center mb-4 pb-4 border-b border-gray-100">
+                        <img src="${item.imageUrl}" alt="${item.name}" class="w-16 h-24 object-cover rounded-md mr-4 shadow-sm">
+                        <div class="flex-grow">
+                            <h6 class="font-heading font-semibold mb-1">${item.name}</h6>
+                            <p class="text-sm text-gray-600 mb-2">$${item.price.toFixed(2)}</p>
+                            <div class="flex items-center border border-gray-300 rounded-full w-28">
+                                <button class="p-1 px-3 text-lg text-gray-700 hover:bg-gray-100 rounded-l-full" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span class="flex-grow text-center text-sm font-semibold">${item.quantity}</span>
+                                <button class="p-1 px-3 text-lg text-gray-700 hover:bg-gray-100 rounded-r-full" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col items-end">
+                            <span class="font-bold price-text mb-2">$${itemTotal.toFixed(2)}</span>
+                            <button class="text-gray-400 hover:text-red-500 transition" onclick="removeItem(${item.id})">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.innerHTML += itemHtml;
+            });
+
+            const total = subtotal;
+            cartSubtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            cartTotalElement.textContent = `$${total.toFixed(2)}`;
+            updateCartIcon();
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartIcon();
+            AOS.init({ once: true, duration: 1000, easing: 'ease-out-back' });
+        });
+    </script>
+</body>
+</html>
